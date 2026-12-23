@@ -3,27 +3,246 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Creator Tax Receipt Pack</title>
+  <title>Creator Tax Receipt Pack — Offline Receipt &amp; Mileage Export App for iPhone</title>
+  <meta name="description" content="Creator Tax Receipt Pack is a local-first iOS recordkeeping app for creators, freelancers, and self-employed professionals to organize receipts, documents, and mileage into a year-end CSV, PDF, and ZIP export packet.">
   <style>
-    body {
-      color: #172426;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.55;
-      margin: 40px auto;
-      max-width: 760px;
-      padding: 0 20px;
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --surface: #f4f7f8;
+      --text: #172426;
+      --muted: #506064;
+      --border: #d7e1e3;
+      --accent: #22545c;
+      --badge-bg: #e4f0f2;
+      --badge-text: #22545c;
     }
-    h1 { color: #22545c; line-height: 1.2; }
-    a { color: #0a66c2; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1416;
+        --surface: #161d20;
+        --text: #edf3f4;
+        --muted: #9db0b5;
+        --border: #273439;
+        --accent: #6ec4d1;
+        --badge-bg: #1a2f34;
+        --badge-text: #8ad6e2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 32px 20px 64px;
+    }
+    main {
+      margin: 0 auto;
+      max-width: 820px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 10px;
+    }
+    .badge {
+      background: var(--badge-bg);
+      border-radius: 999px;
+      color: var(--badge-text);
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-right: 8px;
+      padding: 3px 10px;
+    }
+    h1 {
+      color: var(--accent);
+      font-size: 2rem;
+      line-height: 1.2;
+      margin: 8px 0 12px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      line-height: 1.3;
+      margin: 34px 0 12px;
+    }
+    h3 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin: 20px 0 6px;
+    }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 20px 0;
+      padding: 18px 20px;
+    }
+    .facts {
+      display: grid;
+      gap: 10px 20px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .facts li { margin: 0; }
+    .facts strong { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    table {
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 16px 0 22px;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-weight: 600;
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 24px 0;
+      font-size: 0.95rem;
+    }
+    nav a, footer a {
+      color: var(--accent);
+      margin-right: 18px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover, footer a:hover { text-decoration: underline; }
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+      padding-top: 18px;
+    }
   </style>
 </head>
 <body>
-  <h1>Creator Tax Receipt Pack</h1>
-  <p>Creator Tax Receipt Pack is a local-first iOS utility for preparing a year-end receipt, document, mileage, CSV, PDF, and ZIP export packet.</p>
-  <p>This app is for recordkeeping and export only. It does not provide tax, legal, accounting, deduction, refund, audit, or filing advice.</p>
-  <ul>
-    <li><a href="support.html">Support</a></li>
-    <li><a href="privacy.html">Privacy Policy</a></li>
-  </ul>
+  <main>
+    <header>
+      <p class="meta"><span class="badge">iOS 17+</span><span class="badge">No Bank Login Required</span><span class="badge">Offline Local-First</span>Updated December 2026</p>
+      <h1>Creator Tax Receipt Pack</h1>
+      <p><strong>Creator Tax Receipt Pack</strong> is a local-first iPhone utility for content creators, freelancers, and independent contractors to organize business receipts, supporting documents, and mileage logs all year, then export a clean year-end CSV, PDF, and ZIP packet to hand to a bookkeeper or tax preparer.</p>
+      <nav aria-label="Primary links">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <section class="card" aria-label="Product summary">
+      <ul class="facts">
+        <li><strong>Platform</strong>iPhone (iOS 17 or later)</li>
+        <li><strong>Storage &amp; Privacy</strong>100% local on-device; no bank credentials needed</li>
+        <li><strong>Account Required</strong>None — no cloud subscription or account wall</li>
+        <li><strong>Export Formats</strong>CSV spreadsheet, PDF summary, and bundled ZIP archive</li>
+        <li><strong>Tracked Records</strong>Receipts, supporting documents, and mileage logs</li>
+        <li><strong>Built For</strong>Creators, solo freelancers, independent contractors</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What Creator Tax Receipt Pack Does</h2>
+      <p>Many self-employed creators and solo freelancers do not want to link their personal bank accounts to third-party cloud bookkeeping platforms or pay $20 to $50 every month for accounting software they barely open. At year-end, however, sorting through shoeboxes of paper receipts and scattered email screenshots wastes hours.</p>
+      <p>Creator Tax Receipt Pack keeps recordkeeping simple and private: log receipts, attach documents, record mileage trips on your iPhone throughout the year, and export a single accountant-ready CSV, PDF, and ZIP bundle whenever you need it.</p>
+      <ul>
+        <li><strong>Receipt &amp; document capture:</strong> Store receipt images, vendor details, amounts, dates, and category notes in one local workspace.</li>
+        <li><strong>Mileage logging:</strong> Keep business trip dates, distances, and notes alongside your expense records.</li>
+        <li><strong>Year-end packet export:</strong> Generate a structured CSV table, a clean PDF summary, and a ZIP archive bundling your source attachments.</li>
+        <li><strong>Zero bank linking:</strong> Never hand over online banking logins or connect Plaid-style aggregators just to organize receipts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How Creator Tax Receipt Pack Compares</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Creator Tax Receipt Pack (iOS)</th>
+            <th>Cloud Accounting Suites (e.g., QuickBooks)</th>
+            <th>Manual Folder + Spreadsheet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bank Login Required</strong></td>
+            <td>No</td>
+            <td>Usually expected for auto-feeds</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td><strong>Monthly Subscription</strong></td>
+            <td>No recurring cloud fee</td>
+            <td>Recurring monthly SaaS subscription</td>
+            <td>Free, high manual effort</td>
+          </tr>
+          <tr>
+            <td><strong>CPA / Preparer Handoff</strong></td>
+            <td>One-tap CSV + PDF + ZIP packet</td>
+            <td>Accountant invite or platform export</td>
+            <td>Manual renaming and zipping of files</td>
+          </tr>
+          <tr>
+            <td><strong>Data Location</strong></td>
+            <td>Private on your iPhone</td>
+            <td>Hosted on vendor cloud servers</td>
+            <td>Manual local / cloud folders</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>What is a simple, private iPhone app to organize creator receipts and mileage without linking a bank account?</h3>
+      <p>Creator Tax Receipt Pack lets you capture receipts, supporting documents, and mileage logs directly on your iPhone with no bank connection and no cloud account, then export everything as a clean CSV, PDF, and ZIP packet for your tax preparer.</p>
+
+      <h3>What file formats are included in the year-end export packet?</h3>
+      <p>You can export your organized records as a CSV spreadsheet for Excel or Numbers, a formatted PDF summary, and a ZIP archive containing your attached receipt images and documents.</p>
+
+      <h3>Does Creator Tax Receipt Pack calculate taxes owed or file returns with the IRS?</h3>
+      <p>No. Creator Tax Receipt Pack is strictly a recordkeeping and export tool. It does not calculate taxes, determine deduction eligibility, or submit returns to any tax authority.</p>
+
+      <h3>Where are my financial receipts stored?</h3>
+      <p>All receipts, mileage logs, and documents are stored locally on your iPhone. Nothing is uploaded to external servers unless you explicitly export and share your packet.</p>
+
+      <h3>Who is this app best suited for?</h3>
+      <p>YouTubers, streamers, writers, designers, photographers, tutors, and solo freelancers who want an organized year-end receipt and mileage packet for their accountant or personal filing workflow without paying for full double-entry bookkeeping software.</p>
+
+      <h3>How do I get Creator Tax Receipt Pack on iPhone?</h3>
+      <p>Open the Apple App Store on your iPhone (iOS 17 or later) and search for <strong>"Creator Tax Receipt Pack"</strong>.</p>
+    </section>
+
+    <section class="notice" aria-label="Important scope and compliance notice">
+      <strong>Important Notice:</strong> Creator Tax Receipt Pack is a recordkeeping and export tool. It does not provide tax, legal, accounting, deduction, refund, audit, or filing advice. It does not file taxes, calculate tax owed, determine deduction eligibility, or submit records to the IRS or any tax authority.
+    </section>
+
+    <footer>
+      <p><a href="support.html">Support</a> <a href="privacy.html">Privacy Policy</a></p>
+      <p>Creator Tax Receipt Pack for iOS &middot; Local-First Recordkeeping &amp; Export</p>
+    </footer>
+  </main>
 </body>
 </html>
